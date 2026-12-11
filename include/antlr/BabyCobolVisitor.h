@@ -1,5 +1,5 @@
 
-// Generated from /home/manzi/repos/Crossover/grammar/BabyCobol.g4 by ANTLR 4.12.0
+// Generated from grammar/BabyCobol.g4 by ANTLR 4.12.0
 
 #pragma once
 
@@ -32,10 +32,6 @@ public:
     virtual std::any visitRecord(BabyCobolParser::RecordContext *context) = 0;
 
     virtual std::any visitField(BabyCobolParser::FieldContext *context) = 0;
-
-    virtual std::any visitLevel(BabyCobolParser::LevelContext *context) = 0;
-
-    virtual std::any visitMask(BabyCobolParser::MaskContext *context) = 0;
 
     virtual std::any visitProcedure(BabyCobolParser::ProcedureContext *context) = 0;
 

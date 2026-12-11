@@ -1,5 +1,5 @@
 
-// Generated from /home/manzi/repos/Crossover/grammar/BabyCobol.g4 by ANTLR 4.12.0
+// Generated from grammar/BabyCobol.g4 by ANTLR 4.12.0
 
 #pragma once
 
@@ -12,36 +12,36 @@
 class  BabyCobolParser : public antlr4::Parser {
 public:
   enum {
-    T__0 = 1, T__1 = 2, T__2 = 3, T__3 = 4, T__4 = 5, T__5 = 6, T__6 = 7, 
-    T__7 = 8, T__8 = 9, T__9 = 10, T__10 = 11, T__11 = 12, T__12 = 13, STRUCT = 14, 
-    PRIMITIVE = 15, IDENTIFICATION = 16, DIVISION = 17, PROCEDURE = 18, 
-    DATA = 19, DISPLAY = 20, WITH = 21, NO = 22, ADVANCING = 23, STOP = 24, 
-    MOVE = 25, TO = 26, SUBTRACT = 27, FROM = 28, GIVING = 29, MULTIPLY = 30, 
-    BY = 31, PERFORM = 32, TIMES = 33, IF = 34, THEN = 35, ELSE = 36, END = 37, 
-    ACCEPT = 38, ADD = 39, DIVIDE = 40, INTO = 41, EVALUATE = 42, WHEN = 43, 
-    OTHER = 44, TRUE = 45, FALSE = 46, NOT = 47, OR = 48, AND = 49, XOR = 50, 
-    NEXT = 51, SENTENCE = 52, REMAINDER = 53, LOOP = 54, VARYING = 55, WHILE = 56, 
-    UNTIL = 57, OF = 58, THROUGH = 59, PICTURE = 60, IS = 61, LIKE = 62, 
-    OCCURS = 63, GO = 64, SPACES = 65, HIGH = 66, LOW = 67, SIGNAL = 68, 
-    ONERROR = 69, OFF = 70, ALTER = 71, PROCEED = 72, CALL = 73, RETURNING = 74, 
-    BYVALUE = 75, BYREFERENCE = 76, RETURNINGBYREFERENCE = 77, USING = 78, 
-    AS = 79, WS = 80, FUNCTIONNAME = 81, INT = 82, DOUBLE = 83, LITERAL = 84, 
-    DOT = 85, IDENTIFIER = 86, COMMENTLINE = 87
+    T__0 = 1, T__1 = 2, STRUCT = 3, PRIMITIVE = 4, IDENTIFICATION = 5, DIVISION = 6, 
+    PROCEDURE = 7, DATA = 8, DISPLAY = 9, WITH = 10, NO = 11, ADVANCING = 12, 
+    STOP = 13, MOVE = 14, TO = 15, SUBTRACT = 16, FROM = 17, GIVING = 18, 
+    MULTIPLY = 19, BY = 20, PERFORM = 21, TIMES = 22, IF = 23, THEN = 24, 
+    ELSE = 25, END = 26, ACCEPT = 27, ADD = 28, DIVIDE = 29, INTO = 30, 
+    EVALUATE = 31, WHEN = 32, OTHER = 33, TRUE = 34, FALSE = 35, NOT = 36, 
+    OR = 37, AND = 38, XOR = 39, NEXT = 40, SENTENCE = 41, REMAINDER = 42, 
+    LOOP = 43, VARYING = 44, WHILE = 45, UNTIL = 46, OF = 47, THROUGH = 48, 
+    PICTURE = 49, IS = 50, LIKE = 51, OCCURS = 52, GO = 53, SPACES = 54, 
+    HIGH = 55, LOW = 56, SIGNAL = 57, ONERROR = 58, OFF = 59, ALTER = 60, 
+    PROCEED = 61, CALL = 62, RETURNING = 63, BYVALUE = 64, BYREFERENCE = 65, 
+    RETURNINGBYREFERENCE = 66, USING = 67, AS = 68, NEQ = 69, LTE = 70, 
+    LT = 71, EQ = 72, GT = 73, GTE = 74, SYMBOL_PLUS = 75, SYMBOL_MINUS = 76, 
+    SYMBOL_MULT = 77, SYMBOL_DIV = 78, SYMBOL_EXP = 79, WS = 80, FUNCTIONNAME = 81, 
+    MASK = 82, LEVEL = 83, INT = 84, DOUBLE = 85, LITERAL = 86, DOT = 87, 
+    IDENTIFIER = 88, COMMENTLINE = 89
   };
 
   enum {
     RuleProgram = 0, RuleIdentificationDiv = 1, RuleIdentificationEntry = 2, 
-    RuleDataDivision = 3, RuleLine = 4, RuleRecord = 5, RuleField = 6, RuleLevel = 7, 
-    RuleMask = 8, RuleProcedure = 9, RuleParagraph = 10, RuleSentence = 11, 
-    RuleStatement = 12, RuleLabel = 13, RuleDisplay = 14, RuleStop = 15, 
-    RuleMove = 16, RuleSubtract = 17, RuleMultiply = 18, RulePerform = 19, 
-    RuleIfStatement = 20, RuleAccept = 21, RuleAdd = 22, RuleDivide = 23, 
-    RuleEvaluate = 24, RuleNextSentence = 25, RuleLoop = 26, RuleGotoStatement = 27, 
-    RuleSignal = 28, RuleAlter = 29, RuleCallStatement = 30, RuleAnyExpression = 31, 
-    RuleArithmeticExpression = 32, RuleStringExpression = 33, RuleBooleanExpression = 34, 
-    RuleLoopExpression = 35, RuleContractedBooleanPart = 36, RuleComparisonOp = 37, 
-    RuleBooleanOp = 38, RuleArithmeticOp = 39, RuleWhenBlock = 40, RuleAtomic = 41, 
-    RuleIdentifiers = 42, RuleInt = 43
+    RuleDataDivision = 3, RuleLine = 4, RuleRecord = 5, RuleField = 6, RuleProcedure = 7, 
+    RuleParagraph = 8, RuleSentence = 9, RuleStatement = 10, RuleLabel = 11, 
+    RuleDisplay = 12, RuleStop = 13, RuleMove = 14, RuleSubtract = 15, RuleMultiply = 16, 
+    RulePerform = 17, RuleIfStatement = 18, RuleAccept = 19, RuleAdd = 20, 
+    RuleDivide = 21, RuleEvaluate = 22, RuleNextSentence = 23, RuleLoop = 24, 
+    RuleGotoStatement = 25, RuleSignal = 26, RuleAlter = 27, RuleCallStatement = 28, 
+    RuleAnyExpression = 29, RuleArithmeticExpression = 30, RuleStringExpression = 31, 
+    RuleBooleanExpression = 32, RuleLoopExpression = 33, RuleContractedBooleanPart = 34, 
+    RuleComparisonOp = 35, RuleBooleanOp = 36, RuleArithmeticOp = 37, RuleWhenBlock = 38, 
+    RuleAtomic = 39, RuleIdentifiers = 40, RuleInt = 41
   };
 
   explicit BabyCobolParser(antlr4::TokenStream *input);
@@ -68,8 +68,6 @@ public:
   class LineContext;
   class RecordContext;
   class FieldContext;
-  class LevelContext;
-  class MaskContext;
   class ProcedureContext;
   class ParagraphContext;
   class SentenceContext;
@@ -163,6 +161,7 @@ public:
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *DATA();
     antlr4::tree::TerminalNode *DIVISION();
+    antlr4::tree::TerminalNode *DOT();
     std::vector<LineContext *> line();
     LineContext* line(size_t i);
 
@@ -191,7 +190,7 @@ public:
   public:
     RecordContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    LevelContext *level();
+    antlr4::tree::TerminalNode *LEVEL();
     antlr4::tree::TerminalNode *IDENTIFIER();
     antlr4::tree::TerminalNode *DOT();
 
@@ -206,17 +205,17 @@ public:
   public:
     FieldContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    LevelContext *level();
+    antlr4::tree::TerminalNode *LEVEL();
     antlr4::tree::TerminalNode *IDENTIFIER();
     antlr4::tree::TerminalNode *DOT();
-    antlr4::tree::TerminalNode *PICTURE();
-    antlr4::tree::TerminalNode *IS();
-    MaskContext *mask();
-    antlr4::tree::TerminalNode *LIKE();
-    IdentifiersContext *identifiers();
     antlr4::tree::TerminalNode *OCCURS();
     antlr4::tree::TerminalNode *INT();
     antlr4::tree::TerminalNode *TIMES();
+    antlr4::tree::TerminalNode *PICTURE();
+    antlr4::tree::TerminalNode *IS();
+    antlr4::tree::TerminalNode *MASK();
+    antlr4::tree::TerminalNode *LIKE();
+    IdentifiersContext *identifiers();
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -224,33 +223,6 @@ public:
   };
 
   FieldContext* field();
-
-  class  LevelContext : public antlr4::ParserRuleContext {
-  public:
-    LevelContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    IntContext *int_();
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  LevelContext* level();
-
-  class  MaskContext : public antlr4::ParserRuleContext {
-  public:
-    MaskContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *IDENTIFIER();
-    antlr4::tree::TerminalNode *INT();
-
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  MaskContext* mask();
 
   class  ProcedureContext : public antlr4::ParserRuleContext {
   public:
@@ -274,7 +246,9 @@ public:
     ParagraphContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
     LabelContext *label();
-    antlr4::tree::TerminalNode *DOT();
+    std::vector<antlr4::tree::TerminalNode *> DOT();
+    antlr4::tree::TerminalNode* DOT(size_t i);
+    antlr4::tree::TerminalNode *END();
     antlr4::tree::TerminalNode *USING();
     std::vector<SentenceContext *> sentence();
     SentenceContext* sentence(size_t i);
@@ -324,6 +298,8 @@ public:
     SignalContext *signal();
     AlterContext *alter();
     CallStatementContext *callStatement();
+    antlr4::tree::TerminalNode *SYMBOL_MULT();
+    antlr4::tree::TerminalNode *SYMBOL_MINUS();
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -766,6 +742,7 @@ public:
 
     BabyCobolParser::StringExpressionContext *left = nullptr;
     BabyCobolParser::StringExpressionContext *right = nullptr;
+    antlr4::tree::TerminalNode *SYMBOL_PLUS();
     std::vector<StringExpressionContext *> stringExpression();
     StringExpressionContext* stringExpression(size_t i);
 
@@ -933,6 +910,12 @@ public:
   public:
     ComparisonOpContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *NEQ();
+    antlr4::tree::TerminalNode *LT();
+    antlr4::tree::TerminalNode *LTE();
+    antlr4::tree::TerminalNode *EQ();
+    antlr4::tree::TerminalNode *GT();
+    antlr4::tree::TerminalNode *GTE();
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -960,6 +943,11 @@ public:
   public:
     ArithmeticOpContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *SYMBOL_PLUS();
+    antlr4::tree::TerminalNode *SYMBOL_MINUS();
+    antlr4::tree::TerminalNode *SYMBOL_MULT();
+    antlr4::tree::TerminalNode *SYMBOL_DIV();
+    antlr4::tree::TerminalNode *SYMBOL_EXP();
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -1081,6 +1069,8 @@ public:
     IntContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *INT();
+    antlr4::tree::TerminalNode *SYMBOL_MINUS();
+    antlr4::tree::TerminalNode *SYMBOL_PLUS();
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;

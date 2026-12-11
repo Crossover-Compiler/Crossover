@@ -1,13 +1,13 @@
 #include <bstd/numutils.h>
-#include <bool.h>
+#include <stdbool.h>
+#include <stdint.h>
 
-bool withdraw(bstd_number* balance, bstd_number* amount) {
-
-    if (bstd_greater_than(withdraw, balance)) {
+bool withdraw(double* balance, const bstd_number* amount) {
+    const double requested = bstd_number_to_double(amount);
+    if (requested > *balance) {
         return false;
     }
 
-    bstd_subtract(balance, amount);
-
+    *balance -= requested;
     return true;
 }
