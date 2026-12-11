@@ -160,8 +160,7 @@ llvm::Value* BCBuilder::CreateCStrToPictureCall(llvm::Value* picture, llvm::Valu
 
     auto assign_cstr_to_pic = module->getAssignCStrFunc();
 
-    llvm::ArrayRef<llvm::Value *> args = { picture, str };
-    return this->CreateCall(*assign_cstr_to_pic, args);
+    return this->CreateCall(*assign_cstr_to_pic, {picture, str});
 }
 
 llvm::Value* BCBuilder::CreateNumberToIntCall(llvm::Value *number) {
@@ -192,47 +191,41 @@ void BCBuilder::CreateAssignIntToNumber(llvm::Value* number, llvm::Value* value)
 
     auto assign_int = module->getAssignIntFunc();
 
-    llvm::ArrayRef<llvm::Value *> args = { number, value };
-    this->CreateCall(*assign_int, args);
+    this->CreateCall(*assign_int, {number, value});
 }
 
 void BCBuilder::CreateAssignDoubleToNumber(llvm::Value* number, llvm::Value* value) {
 
     auto assign_double = module->getAssignDoubleFunc();
 
-    llvm::ArrayRef<llvm::Value *> args = { number, value };
-    this->CreateCall(*assign_double, args);
+    this->CreateCall(*assign_double, {number, value});
 }
 
 void BCBuilder::CreateAssignCStrToPicture(llvm::Value* picture, llvm::Value* value) {
 
     auto assign_cstr = module->getAssignCStrFunc();
 
-    llvm::ArrayRef<llvm::Value *> args = { picture, value };
-    this->CreateCall(*assign_cstr, args);
+    this->CreateCall(*assign_cstr, {picture, value});
 }
 
 void BCBuilder::CreateAddIntToNumber(llvm::Value* number, llvm::Value* value) {
     auto add_int = module->getAddIntFunc();
 
-    llvm::ArrayRef<llvm::Value *> args = { number, value };
-    this->CreateCall(*add_int, args);
+    this->CreateCall(*add_int, {number, value});
 }
 
 void BCBuilder::CreateAssignNumberToNumber(llvm::Value* number_ptr, llvm::Value* value_ptr) {
 
     auto assign_func = module->assign_number_func;
 
-    llvm::ArrayRef<llvm::Value *> args = { number_ptr, value_ptr };
-    this->CreateCall(*assign_func, args);
+    this->CreateCall(*assign_func, {number_ptr, value_ptr});
 }
 
 void BCBuilder::CreateAssignPictureToPicture(llvm::Value* picture_ptr, llvm::Value* value_ptr) {
 
     auto assign_func = module->assign_picture_func;
 
-    llvm::ArrayRef<llvm::Value *> args = { picture_ptr, value_ptr };
-    this->CreateCall(*assign_func, args);
+    this->CreateCall(*assign_func, {picture_ptr, value_ptr});
 }
 
 llvm::Value *BCBuilder::CreatePicture(BabyCobolParser::StringLiteralContext *context) {
@@ -326,8 +319,7 @@ llvm::Value *BCBuilder::CreatePow(llvm::Value *base, llvm::Value *exponent) {
 
     auto pow = module->pow_func;
 
-    llvm::ArrayRef<llvm::Value *> args = { base, exponent };
-    return this->CreateCall(*pow, args);
+    return this->CreateCall(*pow, {base, exponent});
 }
 
 llvm::Function* BCBuilder::CreateProcedure(llvm::FunctionType* function_type, llvm::GlobalValue::LinkageTypes linkage_type, std::string& procedure_name) {

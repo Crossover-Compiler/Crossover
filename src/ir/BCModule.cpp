@@ -23,7 +23,7 @@ void BCModule::initialize() {
     // instantiate bstd struct types and functions
 
     // create number struct type
-    llvm::ArrayRef<llvm::Type*> number_struct_types = {
+    llvm::Type* number_struct_types[] = {
             int64_t,    // value
             int64_t,    // scale
             int8_t,     // length
