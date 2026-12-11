@@ -1,5 +1,5 @@
 
-// Generated from /home/manzi/repos/Crossover/grammar/BabyCobol.g4 by ANTLR 4.12.0
+// Generated from grammar/BabyCobol.g4 by ANTLR 4.12.0
 
 #pragma once
 
@@ -26,7 +26,8 @@ public:
     RETURNINGBYREFERENCE = 66, USING = 67, AS = 68, NEQ = 69, LTE = 70, 
     LT = 71, EQ = 72, GT = 73, GTE = 74, SYMBOL_PLUS = 75, SYMBOL_MINUS = 76, 
     SYMBOL_MULT = 77, SYMBOL_DIV = 78, SYMBOL_EXP = 79, WS = 80, FUNCTIONNAME = 81, 
-    INT = 82, DOUBLE = 83, LITERAL = 84, DOT = 85, IDENTIFIER = 86, COMMENTLINE = 87
+    MASK = 82, LEVEL = 83, INT = 84, DOUBLE = 85, LITERAL = 86, DOT = 87, 
+    IDENTIFIER = 88, COMMENTLINE = 89
   };
 
   explicit BabyCobolLexer(antlr4::CharStream *input);
