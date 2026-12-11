@@ -13,6 +13,7 @@
 #include "../../include/utils/Utils.h"
 #include "../../include/model/NumberField.h"
 #include <algorithm>
+#include <cstddef>
 #include <spdlog/spdlog.h>
 
 using namespace std;
@@ -904,34 +905,32 @@ any ProcedureVisitor::visitCallStatement(BabyCobolParser::CallStatementContext *
 
 void ProcedureVisitor::populatePassTypeVector(std::vector<tuple<bool, bool>> *passType,
                                               BabyCobolParser::CallStatementContext *ctx) {
-    int valuePrimCursor = 0;
-    int referencePrimCursor = 0;
-    int valueStructCursor = 0;
-    int referenceStructCursor = 0;
-    for (int i = 0; i < ctx->atomic().size(); i++) {
-        if (!ctx->byreferenceatomicsprim.empty()) {
-            if (ctx->byreferenceatomicsprim[referencePrimCursor] == ctx->atomic()[i]) {
-                passType->at(i) = tuple(false, true);
-                referencePrimCursor++;
-            }
+    const auto arguments = ctx->atomic();
+    std::size_t valuePrimCursor = 0;
+    std::size_t referencePrimCursor = 0;
+    std::size_t valueStructCursor = 0;
+    std::size_t referenceStructCursor = 0;
+    for (std::size_t i = 0; i < arguments.size(); ++i) {
+        const auto* argument = arguments[i];
+        if (referencePrimCursor < ctx->byreferenceatomicsprim.size() &&
+            ctx->byreferenceatomicsprim[referencePrimCursor] == argument) {
+            passType->at(i) = tuple(false, true);
+            ++referencePrimCursor;
         }
-        if (!ctx->byvalueatomicsprim.empty()) {
-            if (ctx->byvalueatomicsprim[valuePrimCursor] == ctx->atomic()[i]) {
-                passType->at(i) = tuple(true, true);
-                valuePrimCursor++;
-            }
+        if (valuePrimCursor < ctx->byvalueatomicsprim.size() &&
+            ctx->byvalueatomicsprim[valuePrimCursor] == argument) {
+            passType->at(i) = tuple(true, true);
+            ++valuePrimCursor;
         }
-        if (!ctx->byreferenceatomicsstruct.empty()) {
-            if (ctx->byreferenceatomicsstruct[referenceStructCursor] == ctx->atomic()[i]) {
-                passType->at(i) = tuple(false, false);
-                referenceStructCursor++;
-            }
+        if (referenceStructCursor < ctx->byreferenceatomicsstruct.size() &&
+            ctx->byreferenceatomicsstruct[referenceStructCursor] == argument) {
+            passType->at(i) = tuple(false, false);
+            ++referenceStructCursor;
         }
-        if (!ctx->byvalueatomicsstruct.empty()) {
-            if (ctx->byvalueatomicsstruct[valueStructCursor] == ctx->atomic()[i]) {
-                passType->at(i) = tuple(true, false);
-                valueStructCursor++;
-            }
+        if (valueStructCursor < ctx->byvalueatomicsstruct.size() &&
+            ctx->byvalueatomicsstruct[valueStructCursor] == argument) {
+            passType->at(i) = tuple(true, false);
+            ++valueStructCursor;
         }
     }
 }
